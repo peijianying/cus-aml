@@ -1,0 +1,50 @@
+# Raw / intermediate data — 大文件走 Zenodo，不入 git
+data/GSE*/
+data/GSE*.tar
+data/longitudinal/
+data/longitudinal_full/
+data/naldini/expr_matrix.rds
+data/naldini/full_cell_metadata.rds
+data/subset/
+*.tar
+*.tar.gz
+
+# CUS 矩阵（大，投稿时走 Zenodo）
+result/**/cus_matrix*.rds
+result/**/expr_matched.rds
+result/**/expr_matrix*.rds
+result/*/dynamics_results.rds
+result/*/cv_results.rds
+result/*/cv_diffcus_results.rds
+result/*/fusion_results.rds
+result/*/naldini_results.rds
+result/*/drift_validation_results.rds
+
+# 日志
+log/
+*.log
+
+# R 临时文件
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Python 临时（如果后面用）
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# panCTC 源码（第三方，clone 即可，不追踪）
+code/panCTC/
+
+# 文献 PDF（引用即可，不入 git）
+*.pdf
+
+# 编辑器
+.vscode/
+.idea/

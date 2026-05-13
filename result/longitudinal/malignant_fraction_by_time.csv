@@ -1,0 +1,16 @@
+patient,timepoint,tp_num,treatment,response,n_total,n_malig,frac_malig
+AML328,D0,0,ven_aza,poor (residual),375,272,0.725333333333333
+AML328,D29,29,ven_aza,poor (residual),396,287,0.724747474747475
+AML328,D113,113,ven_aza,poor (residual),280,35,0.125
+AML328,D171,171,ven_aza,poor (residual),259,54,0.208494208494208
+AML420B,D0,0,std_induction,complete,304,86,0.282894736842105
+AML420B,D14,14,std_induction,complete,310,0,0
+AML420B,D35,35,std_induction,complete,368,7,0.0190217391304348
+AML556,D0,0,std_induction,complete,392,351,0.895408163265306
+AML556,D15,15,std_induction,complete,249,0,0
+AML556,D31,31,std_induction,complete,352,5,0.0142045454545455
+AML707B,D0,0,std_induction,complete,358,325,0.907821229050279
+AML707B,D18,18,std_induction,complete,263,17,0.064638783269962
+AML707B,D41,41,std_induction,complete,256,9,0.03515625
+AML707B,D97,97,std_induction,complete,53,0,0
+AML707B,D113,113,std_induction,complete,359,3,0.00835654596100279
