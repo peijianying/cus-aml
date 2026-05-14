@@ -48,3 +48,4 @@ code/panCTC/
 # 编辑器
 .vscode/
 .idea/
+data/beataml/data_mrna_seq_rpkm.txt
