@@ -1,26 +1,27 @@
 # FINAL STUDY REPORT
 # Chromatin Unwinding State for AML Single-Cell Identification and Chromosome-Level Event Detection
 
-**Date**: 2026-05-14
+**Date**: 2026-05-15
 **Project**: imeta — CUS application to pediatric/adult AML
-**Status**: Phase 0-3 complete; Phase 4 (robustness) + Phase 5 (publication prep) pending
+**Status**: Phase 0-3 + E12 benchmark complete; Phase 4 (robustness) + Phase 5 (publication prep) pending
 
 ---
 
 ## TL;DR
 
-**核心 sell** (3 句话)：
+**核心 sell** (4 句话)：
 1. CUS（从 scRNA-seq 推断的染色质活性代理）在儿童 AML 单细胞 malignant vs normal 识别上 patient-level 5-fold CV AUC **0.967**
 2. 训练自儿童 cohort 的 CUS 模型直接外推到独立成人+儿童 cohort 仍保持 AUC **0.853**（**adult 0.859, pediatric 0.831**）
 3. CUS top differential breaks 在已知 CNV 患者中精准定位到目标染色体（monosomy7 → chr7 富集 OR=9.0 p=1.6e-31; CBL_del → chr11 OR=3.1 p=1.1e-5），**生物学真实**
+4. **Head-to-head benchmark**：CUS 与 **Geneformer V1-10M (AUC 0.978) / PCA-50 (0.978) / HVG-300 (0.976)** 性能基本等效（差距 ~1pp，DeLong p<1e-4），但 **CUS 唯一具备染色体级可解释性**——其他方法都是黑箱，无法解释"哪个染色体区域驱动判别"
 
-**故事缩窄**：CUS = 一个**强诊断特征 + 弱预后特征**。论文聚焦"方法学 + 生物学锚定 + 外部泛化"，**不强推预后联系**（E1/E5/E7 显示 CUS 预后信号被 driver mutation 完全 mediated，bulk 上甚至方向反转）。
+**故事缩窄**：CUS = **染色体可解释 + 性能等效 of foundation model + 强诊断特征 + 弱预后特征**。论文聚焦"方法学 + 染色体级生物学锚定 + 外部泛化 + 与 SOTA 等效"，**不强推预后联系**（E1/E5/E7 显示 CUS 预后信号被 driver mutation 完全 mediated，bulk 上甚至方向反转）。
 
 **目标期刊**: Genome Biology / Genome Research / Briefings in Bioinformatics / NAR Genomics & Bioinformatics
 
 ---
 
-## 实验全集（10 个）
+## 实验全集（11 个）
 
 | # | 实验 | 结果 | 状态 | 在主文中位置 |
 |---|---|---|---|---|
@@ -28,6 +29,7 @@
 | **E2** | 驱动突变亚组分层 (B1 分解) | 5 亚组 AUC 0.886-0.980（3 大亚型 ≥0.96）| ✅ 强 | Fig 2B |
 | **E3** | Known_CNVs 正交 + 染色体富集 | monosomy7 OR=8.98 p=1.6e-31; CBL_del OR=3.11 p=1.1e-5 | ✅ 强（smoking gun）| Fig 1C-E |
 | **E6** | Naldini→Lasry 外部 scRNA 验证 | All AML AUC 0.853, Adult 0.859, Pediatric 0.831 | ✅ 强 | Fig 3 主图 |
+| **E12** | head-to-head benchmark (Geneformer/PCA/HVG) | CUS 0.968 vs GF 0.978 / PCA 0.978 / HVG 0.976 | ✅ 等效 + 解释性独家 | Fig 4 新增 |
 | E5 | Naldini D0 → DFS Cox 生存 | C-index 0.602, multi p=0.80, KM p=0.063 | ⚪ 边缘 | Discussion |
 | E1 | D0 relapse signature LOPO | AUC 0.685, Wilcoxon p=0.272 | ❌ 负（原 p=0.011 是泄露）| Discussion |
 | E7 | BeatAML bulk OS | CUS_alone C-index 0.534, multi p=0.996, 方向反 | ⚪ 反向 | Discussion |

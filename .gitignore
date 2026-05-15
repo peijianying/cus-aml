@@ -3,8 +3,12 @@ data/GSE*/
 data/GSE*.tar
 data/longitudinal/
 data/longitudinal_full/
-data/naldini/expr_matrix.rds
-data/naldini/full_cell_metadata.rds
+data/naldini/
+data/naldini_drift/
+data/lasry/
+data/beataml/
+data/geneformer/
+data/scgpt_model/
 data/subset/
 *.tar
 *.tar.gz
@@ -19,6 +23,16 @@ result/*/cv_diffcus_results.rds
 result/*/fusion_results.rds
 result/*/naldini_results.rds
 result/*/drift_validation_results.rds
+
+# benchmark 大文件（>50MB）
+result/naldini/benchmark/cus_dx_for_python.npy
+result/naldini/benchmark/cus_dx_matrix.csv
+result/naldini/benchmark/cus_dx.rds
+result/naldini/benchmark/naldini_dx_counts.mtx
+result/naldini/benchmark/naldini_dx.h5ad
+result/naldini/benchmark/naldini_dx_gf.h5ad
+result/naldini/benchmark/tokenize_input/
+result/naldini/benchmark/tokenized/
 
 # 日志
 log/
