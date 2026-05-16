@@ -69,3 +69,12 @@ result/naldini/robustness/pca_harmony_emb.npy
 
 # winsize ablation 大文件
 result/naldini/winsize/cus_win*.rds
+
+# beataml chr-anchored 大表
+# (small enough, keep)
+
+# BayesPrism log abandoned
+log/41a_install.log
+
+# Main figures UMAP coords (npy 大)
+result/figures_main/naldini_dx_umap.npy
