@@ -1,0 +1,17 @@
+group,time,n_at_risk
+High CUS,0,14
+High CUS,365,7
+High CUS,730,2
+High CUS,1095,2
+High CUS,1460,2
+High CUS,1825,2
+High CUS,2190,2
+High CUS,2555,1
+Low CUS,0,13
+Low CUS,365,11
+Low CUS,730,4
+Low CUS,1095,4
+Low CUS,1460,4
+Low CUS,1825,4
+Low CUS,2190,4
+Low CUS,2555,2
