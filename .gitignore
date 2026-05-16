@@ -63,3 +63,6 @@ code/panCTC/
 .vscode/
 .idea/
 data/beataml/data_mrna_seq_rpkm.txt
+
+# E10 robustness 大文件
+result/naldini/robustness/pca_harmony_emb.npy

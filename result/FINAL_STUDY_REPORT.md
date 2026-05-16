@@ -1,9 +1,9 @@
 # FINAL STUDY REPORT
 # Chromatin Unwinding State for AML Single-Cell Identification and Chromosome-Level Event Detection
 
-**Date**: 2026-05-15
+**Date**: 2026-05-16
 **Project**: imeta — CUS application to pediatric/adult AML
-**Status**: Phase 0-3 + E12 benchmark complete; Phase 4 (robustness) + Phase 5 (publication prep) pending
+**Status**: Phase 0-3 + E12 benchmark + E10 robustness complete; Phase 5 (publication prep) + Phase 6 (writing) pending
 
 ---
 
@@ -21,7 +21,7 @@
 
 ---
 
-## 实验全集（11 个）
+## 实验全集（12 个）
 
 | # | 实验 | 结果 | 状态 | 在主文中位置 |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@
 | E7 | BeatAML bulk OS | CUS_alone C-index 0.534, multi p=0.996, 方向反 | ⚪ 反向 | Discussion |
 | E4 | Drift 重采样 | 1 患者满足条件，无法评估 | ⚪ 数据不足 | Discussion |
 | E8 | head-to-head ELN/iScore | 跳过 — bulk 反向后此分析无意义 | — | — |
-| E10 | 鲁棒性消融 | 待做 | 🔲 pending | Supp Fig S3 |
+| **E10** | **鲁棒性消融 (doublet/depth/batch)** | **删 doublet AUC 0.968→0.972；Harmony AUC 0.978→0.985；每 depth decile AUC ≥0.80** | **✅ 通过** | **Supp Fig S3** |
 
 ---
 
@@ -111,11 +111,12 @@
 ## Pending Work
 
 ### 必做（Phase 4）
-- [ ] **E10 鲁棒性消融**（~1 天）
-  - scDblFinder 删 doublet 重跑 B1
-  - nCount-CUS Spearman（target ρ<0.3）
-  - Harmony batch 前后对比
-  - 作为 Supp Fig S3
+- [x] **E10 鲁棒性消融** ✅ done 2026-05-16
+  - Scrublet per-patient → drop default-call 182 cells → AUC 0.968→0.972（不降反升）
+  - per-break Spearman vs nCount: median |ρ|=0.22, frac>0.3 = 32.5%
+  - depth decile AUC 全部 ≥0.80
+  - Harmony (PC50, Patient_ID) → AUC 0.978→0.985
+  - Supp Fig S3 已出，详见 `E10_ROBUSTNESS_REPORT.md`
 
 ### 写作（Phase 6）
 - [ ] 主文 4000-5000 字
