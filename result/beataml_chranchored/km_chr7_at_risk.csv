@@ -1,0 +1,17 @@
+group,time,n_at_risk
+chr7_z high,0,307
+chr7_z high,12,143
+chr7_z high,24,94
+chr7_z high,36,72
+chr7_z high,48,51
+chr7_z high,60,40
+chr7_z high,72,21
+chr7_z high,84,10
+chr7_z low,0,306
+chr7_z low,12,134
+chr7_z low,24,66
+chr7_z low,36,39
+chr7_z low,48,28
+chr7_z low,60,20
+chr7_z low,72,10
+chr7_z low,84,6
