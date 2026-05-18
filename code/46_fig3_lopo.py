@@ -167,12 +167,27 @@ for lab, col in color_map.items():
                color=col, linewidth=0,
                label=f"{lab}  (n={len(sub)})")
 
-# annotate top 5 up and top 5 down by padj
-top_up = d[d["sig"] == "up_in_Relapsed"].nsmallest(5, "padj")
-top_dn = d[d["sig"] == "up_in_Censored"].nsmallest(5, "padj")
-for _, r in pd.concat([top_up, top_dn]).iterrows():
-    ax.text(r["cohens_d"], r["nlog10_padj"] + 2, r["feat"],
-            fontsize=6.5, ha="center", color="#333")
+# annotate top 3 up and top 3 down by padj — stagger y to avoid overlap
+top_up = d[d["sig"] == "up_in_Relapsed"].nsmallest(3, "padj").reset_index(drop=True)
+top_dn = d[d["sig"] == "up_in_Censored"].nsmallest(3, "padj").reset_index(drop=True)
+y_max = d["nlog10_padj"].max()
+y_off_step = y_max * 0.06
+for i, r in top_up.iterrows():
+    yy = r["nlog10_padj"] + y_off_step * (i + 1.2)
+    ax.annotate(r["feat"], xy=(r["cohens_d"], r["nlog10_padj"]),
+                xytext=(r["cohens_d"] + 0.18, yy),
+                fontsize=8, ha="left", va="center", color=C_RED,
+                fontweight="bold",
+                arrowprops=dict(arrowstyle="-", color=C_RED,
+                                lw=0.5, alpha=0.6))
+for i, r in top_dn.iterrows():
+    yy = r["nlog10_padj"] + y_off_step * (i + 1.2)
+    ax.annotate(r["feat"], xy=(r["cohens_d"], r["nlog10_padj"]),
+                xytext=(r["cohens_d"] - 0.18, yy),
+                fontsize=8, ha="right", va="center", color=C_BLUE,
+                fontweight="bold",
+                arrowprops=dict(arrowstyle="-", color=C_BLUE,
+                                lw=0.5, alpha=0.6))
 
 ax.axhline(-np.log10(0.05), linestyle="--", color="#aaa", linewidth=0.7)
 ax.axvline(0.2, linestyle=":", color="#aaa", linewidth=0.6)

@@ -194,9 +194,9 @@ for i, r in sw.iterrows():
     else:
         ax.scatter([r["dfs_days"]], [i], marker=">", s=60, color=r["color"],
                    edgecolor="white", linewidth=0.6, zorder=4)
-    # patient ID + subgroup
-    ax.text(-30, i, f"{r['Patient_ID']} · {r['subgroup']}",
-            fontsize=6.5, ha="right", va="center", color="#333")
+    # patient ID only (subgroup dropped to free horizontal space)
+    ax.text(-40, i, str(r["Patient_ID"]),
+            fontsize=8, ha="right", va="center", color="#333")
 
 ax.set_xlim(-700, 2700)
 ax.set_xticks([0, 365, 730, 1095, 1460, 1825, 2190, 2555])
