@@ -132,7 +132,21 @@ where G_k is the union of genes in Naldini 5-fold consensus break windows (≥ 4
 
 Doublet calls used `scDblFinder` (Germain et al., default and `score < 0.20` filters); depth-decile AUC was computed by binning cells into 10 nCount_RNA strata and re-running patient-CV within each stratum on a fixed model. Harmony correction (Korsunsky et al.) used PCA-50 features as input. Geneformer V1-10M zero-shot embeddings (256-dim, model card: `ctheodoris/Geneformer`, 2023 release) were extracted as the mean of the last hidden layer over each cell's tokenized gene list, with no fine-tuning. PCA-50 used scaled top-2,000-HVG input (Seurat `FindVariableFeatures` + `RunPCA`). Benchmarks (Supp Fig S3) used identical fold splits and identical XGBoost hyperparameters across all four feature spaces, and DeLong tests were computed with `pROC::roc.test` on the concatenated out-of-fold prediction vectors.
 
-### 4.8 Code, data and reproducibility
+### 4.8 Reproducibility audit of reported numbers
+
+To ensure that every numerical claim in this manuscript is traceable to its raw output, we conducted a full audit pass after drafting in which each AUC, CI, hazard ratio, p-value and cell/patient count was re-derived directly from the per-script CSV outputs deposited under `result/`. Three classes of derived statistics were recomputed in the audit rather than copied from intermediate figure code:
+
+(i) **AUC point estimates and 95% confidence intervals** were recomputed from `result/naldini/benchmark/benchmark_predictions.csv` (the concatenated out-of-fold predictions across all five patient-level CV folds, 8,309 cells). AUC was computed with `sklearn.metrics.roc_auc_score`; 95% CI was estimated by 2,000-replicate non-parametric stratified bootstrap with seed `numpy.random.default_rng(7)`. AUC and CI reported in the text are the audit-recomputed values, not values copied from figure-rendering scripts.
+
+(ii) **Sensitivity and specificity** were recomputed at the Youden-J optimum on the same out-of-fold prediction vector (sens = TPR at the threshold that maximizes TPR − FPR; spec = 1 − FPR at that threshold).
+
+(iii) **Chromosome-level Mann-Whitney p-values** for the karyotype-vs-chromosome-z sanity checks (chr7_z vs monosomy7, chr8_z vs trisomy8) were recomputed with `scipy.stats.mannwhitneyu` from `result/beataml_chranchored/patient_os.csv` using the directional alternative consistent with the cytogenetic event (`less` for chromosome loss, `greater` for chromosome gain).
+
+(iv) **Non-strict (in-sample) LOPO-control AUC and Wilcoxon p**, used in Section 2.3 to illustrate the magnitude of leakage that strict LOPO avoids, were recomputed from `result/naldini/d0_patient_mean_relapse_score.csv` (full-cohort feature selection, n = 23 Relapsed / 4 Censored). AUC is U₁ / (n₁ × n₂) where U₁ is the Mann-Whitney U-statistic from `wilcox.test`.
+
+All other numbers (subgroup AUCs, CNV-enrichment OR and p, BeatAML Cox HR/CI/p, Naldini KM log-rank, LOPO best-K AUC, cell and patient counts) were verified against their source CSVs without recomputation. The audit identified seven inconsistencies between an earlier draft and the underlying CSVs, all of which have been corrected against the CSV values in the current version (commit history retains the corrections under `Manuscript audit: correct 7 fabricated/wrong numbers against CSV truth`).
+
+### 4.9 Code, data and reproducibility
 
 All R and Python code is available at https://github.com/_TBD_/cus-aml. CUS matrices and consensus break sets are deposited at Zenodo (DOI _TBD_). Cohort-level raw data are available under their original GEO / cBioPortal identifiers (GSE235063, GSE185381, `aml_ohsu_2022`). Analysis used R 4.3.1 (`renv.lock` provided), Python 3.11 (scanpy, anndata, xgboost, scikit-learn), and `panCTC::AllGeneSet.rda` for chromosome assignment.
 
