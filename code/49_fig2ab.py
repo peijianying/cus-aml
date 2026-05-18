@@ -62,8 +62,10 @@ for i, (_, r) in enumerate(sub.iterrows()):
     y = ys[i]
     col = auc_color(r["AUC"])
     ax.barh(y, r["AUC"], color=col, edgecolor=INK, linewidth=0.9, height=0.62)
+    # contrast-aware label color: dark bg -> white, light bg -> ink
+    txt_col = "white" if col == C_RED else INK
     ax.text(r["AUC"] - 0.01, y, f"{r['AUC']:.3f}",
-            ha="right", va="center", fontsize=10, color="white",
+            ha="right", va="center", fontsize=10, color=txt_col,
             fontweight="bold")
     ax.text(1.02, y,
             f"n={r['n_cells']} cells  ({r['n_patients']} pt, {int(r['nfold'])}-fold)",
@@ -145,10 +147,10 @@ for i, (_, r) in enumerate(enr.iterrows()):
             bbox=dict(facecolor="white", edgecolor=col,
                       boxstyle="round,pad=0.3", alpha=0.85, linewidth=0.7))
 
-# headline annotation for monosomy7 row
+# headline annotation for monosomy7 row — placed below to avoid title clip
 spot_y = y_pos[0]
 ax.annotate("smoking gun", xy=(enr.iloc[0]["k_observed"], spot_y + bar_h/2),
-            xytext=(enr.iloc[0]["k_observed"] + 8, spot_y + 0.55),
+            xytext=(enr.iloc[0]["k_observed"] + 8, spot_y - 0.05),
             fontsize=9, fontweight="bold", color=C_RED, style="italic",
             arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.0))
 

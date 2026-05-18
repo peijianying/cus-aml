@@ -71,9 +71,10 @@ df = iscore_dt.copy()
 group_color = {"Inflammation_low": C_BLUE, "Inflammation_high": C_RED}
 for g, col in group_color.items():
     sub = df[df["inflammation_group"] == g]
+    sizes = 40 + 4.0 * np.sqrt(sub["n_cells"].clip(lower=1))
     ax.scatter(sub["mean_iscore"], sub["mean_cus_score"],
-               s=20 + sub["n_cells"]/4, color=col, alpha=0.75,
-               edgecolor="white", linewidth=0.5,
+               s=sizes, color=col, alpha=0.75,
+               edgecolor="white", linewidth=0.7,
                label=f"{g.replace('_',' ')} (n={len(sub)})")
 
 # pearson + spearman

@@ -245,9 +245,9 @@ def stars(p):
     if p < 1e-3:  return "**"
     if p < 0.05:  return "*"
     return "n.s."
-top = bm["auc"].max() + 0.005
+top = bm["auc"].max() + 0.006
 y = top
-gap = 0.0035
+gap = 0.0065
 for j, oth in enumerate(["HVG300", "Geneformer", "PCA"]):
     p = dl.loc[oth, "p_value"]; d = dl.loc[oth, "auc_other"] - dl.loc[oth, "auc_cus"]
     yy = y + gap*j
@@ -255,11 +255,11 @@ for j, oth in enumerate(["HVG300", "Geneformer", "PCA"]):
     j_idx = bm.index[bm["method"] == oth][0]
     ax.plot([0, 0, j_idx, j_idx], [yy-gap*0.4, yy, yy, yy-gap*0.4],
             color="#444", linewidth=0.8)
-    ax.text((0 + j_idx)/2, yy + 0.0003,
+    ax.text((0 + j_idx)/2, yy + 0.0005,
             f"DeLong p={p:.1e}  Δ={d:+.3f}  {stars(p)}",
             ha="center", va="bottom", fontsize=8, color="#333")
 
-ax.set_ylim(0.94, top + gap*4)
+ax.set_ylim(0.94, top + gap*5)
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
 
 # ---- (b) Runtime bar ----
