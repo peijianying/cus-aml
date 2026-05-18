@@ -42,7 +42,7 @@ print(f"  UMAP shape: {U.shape}")
 # ============================================================
 # 4-panel figure with improved layout
 # ============================================================
-fig = plt.figure(figsize=(13, 11), dpi=300)
+fig = plt.figure(figsize=(13.5, 11), dpi=300)
 gs = fig.add_gridspec(2, 2, hspace=0.32, wspace=0.20,
                        left=0.05, right=0.97, top=0.95, bottom=0.05)
 
@@ -58,8 +58,8 @@ ax.scatter(U[~mal, 0], U[~mal, 1], s=4, alpha=0.65, color="#3D5A80",
 ax.scatter(U[mal, 0],  U[mal, 1],  s=4, alpha=0.65, color="#D7263D",
            label=f"Malignant (n={mal.sum()})", linewidth=0)
 ax.set_xlim(xlim); ax.set_ylim(ylim)
-ax.set_xlabel("UMAP1", fontsize=10); ax.set_ylabel("UMAP2", fontsize=10)
-ax.set_title("a. Malignant vs Normal label", fontsize=11, fontweight="bold", loc="left")
+ax.set_xlabel("UMAP1", fontsize=11); ax.set_ylabel("UMAP2", fontsize=11)
+ax.set_title("a. Malignant vs Normal label", fontsize=11.5, fontweight="bold", loc="left")
 leg = ax.legend(loc="upper left", fontsize=9, frameon=True, framealpha=0.85,
                 markerscale=2)
 leg.get_frame().set_edgecolor("#888")
@@ -83,8 +83,8 @@ for i, c in enumerate(disp_categories):
     ax.scatter(U[m, 0], U[m, 1], s=4, alpha=0.7,
                color=palette[i], label=f"{c} ({n})", linewidth=0)
 ax.set_xlim(xlim); ax.set_ylim(ylim)
-ax.set_xlabel("UMAP1", fontsize=10); ax.set_ylabel("UMAP2", fontsize=10)
-ax.set_title(f"b. Cell type (top {top_n})", fontsize=11, fontweight="bold", loc="left")
+ax.set_xlabel("UMAP1", fontsize=11); ax.set_ylabel("UMAP2", fontsize=11)
+ax.set_title(f"b. Cell type (top {top_n})", fontsize=11.5, fontweight="bold", loc="left")
 # legend outside
 leg = ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left",
                 fontsize=7.5, frameon=False, markerscale=2,
@@ -98,9 +98,9 @@ sc_obj = ax.scatter(U[order, 0], U[order, 1], s=4, alpha=0.75,
                      c=meta["cus_pred"].values[order],
                      cmap="RdBu_r", vmin=0, vmax=1, linewidths=0)
 ax.set_xlim(xlim); ax.set_ylim(ylim)
-ax.set_xlabel("UMAP1", fontsize=10); ax.set_ylabel("UMAP2", fontsize=10)
+ax.set_xlabel("UMAP1", fontsize=11); ax.set_ylabel("UMAP2", fontsize=11)
 ax.set_title("c. CUS top-300 patient-CV probability",
-             fontsize=11, fontweight="bold", loc="left")
+             fontsize=11.5, fontweight="bold", loc="left")
 ax.set_xticks([]); ax.set_yticks([])
 # horizontal colorbar at bottom of axis
 from mpl_toolkits.axes_grid1.inset_locator import inset_axes
@@ -126,9 +126,9 @@ for i, pid in enumerate(uniq_pids):
     ax.scatter(U[m, 0], U[m, 1], s=3, alpha=0.55, color=cmap_p[i],
                linewidth=0)
 ax.set_xlim(xlim); ax.set_ylim(ylim)
-ax.set_xlabel("UMAP1", fontsize=10); ax.set_ylabel("UMAP2", fontsize=10)
+ax.set_xlabel("UMAP1", fontsize=11); ax.set_ylabel("UMAP2", fontsize=11)
 ax.set_title(f"d. Patient_ID (n={n_pat}, distinct color per patient)",
-             fontsize=11, fontweight="bold", loc="left")
+             fontsize=11.5, fontweight="bold", loc="left")
 ax.set_xticks([]); ax.set_yticks([])
 # small text annotation showing patient mixing
 ax.text(0.98, 0.02, "patients are inter-mixed\n→ no batch shortcut",
@@ -138,7 +138,7 @@ ax.text(0.98, 0.02, "patients are inter-mixed\n→ no batch shortcut",
                   alpha=0.85))
 
 fig.suptitle(f"Fig 2C.  UMAP of Naldini Diagnosis cohort (n={len(cells)} cells)",
-             fontsize=12, fontweight="bold", y=0.995)
+             fontsize=13, fontweight="bold", y=0.995)
 
 plt.savefig(os.path.join(OUT, "Fig2C_umap.pdf"),
             bbox_inches="tight", dpi=300)

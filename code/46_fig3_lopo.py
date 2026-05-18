@@ -42,7 +42,7 @@ best_p   = best_row["wilcox_p"]
 # ============================================================
 # Figure
 # ============================================================
-fig = plt.figure(figsize=(13, 10), dpi=300)
+fig = plt.figure(figsize=(13.5, 10), dpi=300)
 gs = fig.add_gridspec(2, 2, hspace=0.30, wspace=0.25,
                        left=0.07, right=0.97, top=0.93, bottom=0.07)
 

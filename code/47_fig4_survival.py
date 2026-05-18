@@ -151,7 +151,7 @@ def forest(ax, df, var_labels=None, title=None):
 # ============================================================
 ax = fig.add_subplot(gs[0, 1])
 forest(ax, uni,
-       var_labels={"score_z (per SD)": "CUS score (per SD)"},
+       var_labels={"score_z (per SD)": "CUS (z)"},
        title="b. Cox univariate")
 # Annotation: small caveat
 ax.text(0.5, -0.18, "(disease-free survival, n=27, 23 events)",
@@ -163,12 +163,12 @@ ax.text(0.5, -0.18, "(disease-free survival, n=27, 23 events)",
 # ============================================================
 ax = fig.add_subplot(gs[1, 0])
 mlabels = {
-    "score_z": "CUS score (per SD)",
-    "subgroupFLT": "Subgroup: FLT (vs CBFB)",
-    "subgroupKMT2A": "Subgroup: KMT2A (vs CBFB)",
-    "subgroupOther": "Subgroup: Other (vs CBFB)",
-    "subgroupRUNX": "Subgroup: RUNX (vs CBFB)",
-    "age_year": "Age (per year)",
+    "score_z": "CUS (z)",
+    "subgroupFLT":   "FLT",
+    "subgroupKMT2A": "KMT2A",
+    "subgroupOther": "Other",
+    "subgroupRUNX":  "RUNX",
+    "age_year":      "Age (yr)",
 }
 forest(ax, multi, var_labels=mlabels,
        title="c. Cox multivariate (CUS + subgroup + age)")
