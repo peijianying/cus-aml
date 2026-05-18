@@ -34,6 +34,42 @@ result/naldini/benchmark/naldini_dx_gf.h5ad
 result/naldini/benchmark/tokenize_input/
 result/naldini/benchmark/tokenized/
 
+# benchmark embeddings (1-10MB each, regenerable; commit only the
+# concatenated predictions CSV which the audit harness needs)
+result/naldini/benchmark/geneformer_emb.npy
+result/naldini/benchmark/hvg300_emb.npy
+result/naldini/benchmark/pca_emb.npy
+
+# 其他大型 RDS 中间结果（重算可得，不入 git）
+result/**/cus_meta.rds
+result/cus_meta.rds
+result/**/lasry_validation_results.rds
+result/**/cnv_orthogonal_results.rds
+result/**/lopo_results.rds
+result/**/subgroup_b1_results.rds
+result/**/survival_results.rds
+result/**/drift_full_results.rds
+result/cv_results.rds
+result/cv_diffcus_results.rds
+result/fusion_results.rds
+
+# 早期废弃 figures 子目录（保留 result/figures_main/ 是发表图）
+result/figures/
+result/longitudinal/figures/
+result/longitudinal_full/figures/
+result/naldini/figures/
+
+# 早期试验输出（不在文章中引用）
+result/cv_summary.csv
+result/cv_diffcus_summary.csv
+result/cv_winsize_summary.csv
+result/diff_cus_aml.csv
+result/fusion_feature_importance.csv
+result/fusion_fp_by_celltype.csv
+result/fusion_summary.csv
+result/key_genes_diff_by_winsize.csv
+result/top30_diff_breaks_annotated.csv
+
 # 日志
 log/
 *.log

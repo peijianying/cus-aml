@@ -1,0 +1,23 @@
+# R session info — pinned packages used by cus-aml
+# Tested with R 4.3.1 in conda env `R43`
+# Generated: 2026-05-18 11:30:59.183877
+
+R version: R version 4.3.1 (2023-06-16)
+
+# Core packages
+xgboost         3.2.1.1
+pROC            1.19.0.1
+data.table      1.18.4
+Matrix          1.6.5
+survival        3.8.6
+ggplot2         4.0.3
+dplyr           1.2.1
+tidyr           1.3.2
+stringr         1.6.0
+fitdistrplus    NOT_INSTALLED
+scDblFinder     NOT_INSTALLED
+harmony         NOT_INSTALLED
+Seurat          NOT_INSTALLED
+uwot            0.2.4
+igraph          2.3.1
+ROCR            1.0.12
