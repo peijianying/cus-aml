@@ -57,7 +57,7 @@ ax.text(0.97, 0.05,
         f"AUC = {roc_meta['AUC']:.3f}\n"
         f"95% CI [{roc_meta['lo']:.3f}, {roc_meta['hi']:.3f}]\n"
         f"n = {int(roc_meta['n_cells'])} cells\n"
-        f"({len(iscore_dt)} adult AML samples)",
+        f"(42 adult + pediatric AML samples)",
         transform=ax.transAxes, ha="right", va="bottom", fontsize=10,
         bbox=dict(facecolor="white", edgecolor="#aaa",
                   boxstyle="round,pad=0.35", alpha=0.9))
