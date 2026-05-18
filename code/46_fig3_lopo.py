@@ -21,12 +21,12 @@ NALD = "/home/shpc_100809/paper/imeta/result/naldini"
 os.makedirs(OUT, exist_ok=True)
 
 # Palette (与之前两图保持一致)
-C_BLUE   = "#3D5A80"
-C_RED    = "#D7263D"
+C_BLUE   = "#1F4E79"
+C_RED    = "#B23A48"
 C_GREY   = "#888888"
-C_BLUEL  = "#6CA0DC"
-C_REDL   = "#F4A6B0"
-INK      = "#2B2B2B"
+C_BLUEL  = "#7FA0C5"
+C_REDL   = "#D89BA3"
+INK      = "#1A202C"
 
 # ---- load ----
 auc_by_K = pd.read_csv(f"{NALD}/lopo_auc_by_K.csv")

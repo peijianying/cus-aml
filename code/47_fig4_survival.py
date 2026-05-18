@@ -19,10 +19,10 @@ OUT  = "/home/shpc_100809/paper/imeta/result/figures_main"
 NALD = "/home/shpc_100809/paper/imeta/result/naldini"
 os.makedirs(OUT, exist_ok=True)
 
-C_HIGH = "#D7263D"   # red — High CUS
-C_LOW  = "#3D5A80"   # blue — Low CUS
+C_HIGH = "#B23A48"   # red — High CUS
+C_LOW  = "#1F4E79"   # blue — Low CUS
 C_GREY = "#888888"
-INK    = "#2B2B2B"
+INK    = "#1A202C"
 
 # ---- load ----
 km     = pd.read_csv(f"{NALD}/km_curve_points.csv")

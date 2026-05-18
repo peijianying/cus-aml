@@ -21,16 +21,16 @@ os.makedirs(OUT, exist_ok=True)
 # ============================================================
 # BioRender-like soft palette
 # ============================================================
-C_BLUE   = "#6CA0DC"   # sky blue
-C_PINK   = "#F4A6B0"   # soft pink
-C_GREEN  = "#B5D99C"   # sage
-C_YELLOW = "#FFD580"   # soft yellow
-C_PURPLE = "#C8B6E2"   # lavender
-C_CORAL  = "#FF8C7A"   # coral
-C_TEAL   = "#7FCDCD"   # teal
-C_NAVY   = "#3D5A80"   # accent navy
-C_RED    = "#D7263D"   # accent red
-INK      = "#2B2B2B"   # text
+C_BLUE   = "#7FA0C5"   # sky blue
+C_PINK   = "#D89BA3"   # soft pink
+C_GREEN  = "#A8C2A0"   # sage
+C_YELLOW = "#C99E5C"   # soft yellow
+C_PURPLE = "#7C5295"   # lavender
+C_CORAL  = "#C75D4A"   # coral
+C_TEAL   = "#2C7873"   # teal
+C_NAVY   = "#1F4E79"   # accent navy
+C_RED    = "#B23A48"   # accent red
+INK      = "#1A202C"   # text
 SOFT_BG  = "#FAFAFC"   # page bg
 
 # Light tints (for card backgrounds)
@@ -136,27 +136,27 @@ arm_w = 0.95; arm_h = 0.30; gap = 0.10
 ax.add_patch(FancyBboxPatch(
     (cx - arm_w - gap/2, cy - arm_h/2), arm_w, arm_h,
     boxstyle="round,pad=0.0,rounding_size=0.14",
-    facecolor=C_GREEN, edgecolor="#5FA974", linewidth=1.3))
+    facecolor=C_GREEN, edgecolor="#5F8A6E", linewidth=1.3))
 # right arm (q arm)
 ax.add_patch(FancyBboxPatch(
     (cx + gap/2, cy - arm_h/2), arm_w*1.15, arm_h,
     boxstyle="round,pad=0.0,rounding_size=0.14",
-    facecolor=C_GREEN, edgecolor="#5FA974", linewidth=1.3))
+    facecolor=C_GREEN, edgecolor="#5F8A6E", linewidth=1.3))
 # centromere (small notched circle)
-ax.add_patch(Circle((cx, cy), 0.10, facecolor="white", edgecolor="#5FA974",
+ax.add_patch(Circle((cx, cy), 0.10, facecolor="white", edgecolor="#5F8A6E",
                      linewidth=1.3, zorder=4))
 
 # small banding
 for x_off in [-0.85, -0.55, -0.25]:
     ax.add_patch(Rectangle((cx + x_off, cy - 0.10), 0.08, 0.20,
-                            facecolor="#7DBE93", edgecolor="none"))
+                            facecolor="#7B9F87", edgecolor="none"))
 for x_off in [0.30, 0.60, 0.90]:
     ax.add_patch(Rectangle((cx + x_off, cy - 0.10), 0.08, 0.20,
-                            facecolor="#7DBE93", edgecolor="none"))
+                            facecolor="#7B9F87", edgecolor="none"))
 
 # chrN label below
 ax.text(cx, cy - 0.55, "chr 1, 2, 3, …, X", ha="center", fontsize=8,
-        color="#3F7C53", style="italic")
+        color="#345D44", style="italic")
 
 # ============================================================
 # Step 3: Sliding windows → genes with bracket windows
@@ -168,15 +168,15 @@ ax.plot([cx - 1.05, cx + 1.05], [cy - 0.05, cy - 0.05],
 # gene boxes
 n_genes = 14
 gx = np.linspace(cx - 0.95, cx + 0.95, n_genes)
-gene_cols = [C_YELLOW, "#FFCC66", C_CORAL, C_YELLOW, "#FFCC66"] * 4
+gene_cols = [C_YELLOW, "#A37B47", C_CORAL, C_YELLOW, "#A37B47"] * 4
 for i, x in enumerate(gx):
     ax.add_patch(Rectangle((x - 0.05, cy - 0.13), 0.08, 0.16,
                             facecolor=gene_cols[i % len(gene_cols)],
-                            edgecolor="#B88A2A", linewidth=0.6, zorder=2))
+                            edgecolor="#A37B47", linewidth=0.6, zorder=2))
 
 # sliding window brackets (3 overlapping, BELOW gene track to avoid title)
 window_positions = [-0.95, -0.35, 0.25]
-window_colors = ["#E89B3A", "#D7263D", "#7A3E9D"]
+window_colors = ["#C99E5C", "#B23A48", "#7A3E9D"]
 for j, (xs, col) in enumerate(zip(window_positions, window_colors)):
     # bracket as rounded rect, placed below baseline
     ax.add_patch(FancyBboxPatch(
@@ -184,11 +184,11 @@ for j, (xs, col) in enumerate(zip(window_positions, window_colors)):
         boxstyle="round,pad=0.0,rounding_size=0.04",
         facecolor=col, alpha=0.35, edgecolor=col, linewidth=1.0))
 ax.text(cx, cy - 0.62, "windows of 10 genes", ha="center", fontsize=7.5,
-        color="#7A5A23", style="italic")
+        color="#5C4729", style="italic")
 
 # slide arrow (just above gene track)
 ax.annotate("", xy=(cx + 1.0, cy + 0.20), xytext=(cx - 1.0, cy + 0.20),
-            arrowprops=dict(arrowstyle="->", color="#B88A2A", lw=1.0,
+            arrowprops=dict(arrowstyle="->", color="#A37B47", lw=1.0,
                             mutation_scale=10))
 
 # ============================================================
@@ -205,7 +205,7 @@ ax.fill_between(cx + xx, cy - 0.55, cy - 0.55 + 0.55 * ref / ref.max(),
 # break-positive (purple)
 brk = np.exp(-((xx - 0.40)**2) / 0.08) * 1.05
 ax.fill_between(cx + xx, cy - 0.55, cy - 0.55 + 0.55 * brk / brk.max(),
-                 facecolor=C_PURPLE, alpha=0.75, edgecolor="#7A5BAE",
+                 facecolor=C_PURPLE, alpha=0.75, edgecolor="#7C5295",
                  linewidth=1.4)
 
 # dice icon to convey 'MCMC sampling'
@@ -218,12 +218,12 @@ for px, py in [(-0.07, 0.07), (0.07, -0.07), (0, 0)]:
     ax.add_patch(Circle((dx + px, dy + py), 0.025, facecolor=C_PURPLE,
                          edgecolor="none"))
 ax.text(dx + 0.30, dy, "MCMC", fontsize=7.5, va="center",
-        color="#5A3E8E", fontweight="bold")
+        color="#7C5295", fontweight="bold")
 
 # labels for distributions
 ax.text(cx - 0.45, cy + 0.12, "null", fontsize=7, color="#666",
         ha="center", style="italic")
-ax.text(cx + 0.40, cy + 0.12, "break", fontsize=7.5, color="#5A3E8E",
+ax.text(cx + 0.40, cy + 0.12, "break", fontsize=7.5, color="#7C5295",
         ha="center", fontweight="bold", style="italic")
 
 # ============================================================
@@ -345,17 +345,17 @@ ax.add_patch(Circle((xc - 0.05, yc), 0.08, facecolor="white",
                      edgecolor="#999", linewidth=1.0, zorder=4))
 ax.add_patch(FancyBboxPatch((xc + 0.05, yc - 0.10), 0.55, 0.20,
                              boxstyle="round,pad=0,rounding_size=0.09",
-                             facecolor=C_RED, edgecolor="#A4192C",
+                             facecolor=C_RED, edgecolor="#8A2A38",
                              linewidth=1.0))
 ax.text(xc + 0.32, yc + 0.25, "chr 7", fontsize=8, ha="center",
-        color="#A4192C", fontweight="bold")
+        color="#8A2A38", fontweight="bold")
 
 # (c) Cross-cohort — two cohorts with arrow (no labels — subtitle has them)
 xc, yc = card_center(2)
 # left cohort (Naldini) — clustered tight
 for off in [(-0.55, 0.06), (-0.51, -0.08), (-0.43, 0.08), (-0.39, -0.04), (-0.47, 0.0)]:
     ax.add_patch(Circle((xc + off[0], yc + off[1]), 0.055,
-                         facecolor=C_GREEN, edgecolor="#5FA974", linewidth=0.8))
+                         facecolor=C_GREEN, edgecolor="#5F8A6E", linewidth=0.8))
 # right cohort (Lasry) — clustered tight
 for off in [(0.37, 0.06), (0.41, -0.08), (0.50, 0.04), (0.53, -0.04),
             (0.45, -0.10), (0.55, 0.10)]:

@@ -53,9 +53,9 @@ ylim = (U[:, 1].min() - 1, U[:, 1].max() + 1)
 # (a) Malignant vs Normal label
 ax = fig.add_subplot(gs[0, 0])
 mal = (meta["Malignant"] == "Malignant").values
-ax.scatter(U[~mal, 0], U[~mal, 1], s=4, alpha=0.65, color="#3D5A80",
+ax.scatter(U[~mal, 0], U[~mal, 1], s=4, alpha=0.65, color="#1F4E79",
            label=f"Normal (n={(~mal).sum()})", linewidth=0)
-ax.scatter(U[mal, 0],  U[mal, 1],  s=4, alpha=0.65, color="#D7263D",
+ax.scatter(U[mal, 0],  U[mal, 1],  s=4, alpha=0.65, color="#B23A48",
            label=f"Malignant (n={mal.sum()})", linewidth=0)
 ax.set_xlim(xlim); ax.set_ylim(ylim)
 ax.set_xlabel("UMAP1", fontsize=11); ax.set_ylabel("UMAP2", fontsize=11)

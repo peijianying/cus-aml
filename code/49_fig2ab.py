@@ -18,13 +18,13 @@ OUT  = "/home/shpc_100809/paper/imeta/result/figures_main"
 NALD = "/home/shpc_100809/paper/imeta/result/naldini"
 os.makedirs(OUT, exist_ok=True)
 
-C_RED   = "#D7263D"
-C_BLUE  = "#3D5A80"
-C_GREEN = "#5FA974"
-C_BLUEL = "#6CA0DC"
-C_REDL  = "#F4A6B0"
-C_TEAL  = "#7FCDCD"
-INK     = "#2B2B2B"
+C_RED   = "#B23A48"
+C_BLUE  = "#1F4E79"
+C_GREEN = "#5F8A6E"
+C_BLUEL = "#7FA0C5"
+C_REDL  = "#D89BA3"
+C_TEAL  = "#2C7873"
+INK     = "#1A202C"
 
 # ---- load ----
 sub = pd.read_csv(f"{NALD}/subgroup_b1_summary.csv")
@@ -55,7 +55,7 @@ ys = np.arange(n)[::-1]
 # color by AUC: high (>0.95) red, mid (0.9-0.95) coral, low (<0.9) blue
 def auc_color(a):
     if a >= 0.95: return C_RED
-    if a >= 0.90: return "#E89B7C"
+    if a >= 0.90: return "#D89BA3"
     return C_BLUEL
 
 for i, (_, r) in enumerate(sub.iterrows()):

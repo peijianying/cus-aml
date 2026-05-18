@@ -20,14 +20,14 @@ WS   = f"{NALD}/winsize"
 BCH  = f"{NALD}/benchmark"
 os.makedirs(OUT, exist_ok=True)
 
-C_RED   = "#D7263D"
-C_BLUE  = "#3D5A80"
-C_BLUEL = "#6CA0DC"
-C_REDL  = "#F4A6B0"
-C_GREEN = "#5FA974"
-C_TEAL  = "#7FCDCD"
-C_YEL   = "#E89B3A"
-INK     = "#2B2B2B"
+C_RED   = "#B23A48"
+C_BLUE  = "#1F4E79"
+C_BLUEL = "#7FA0C5"
+C_REDL  = "#D89BA3"
+C_GREEN = "#5F8A6E"
+C_TEAL  = "#2C7873"
+C_YEL   = "#C99E5C"
+INK     = "#1A202C"
 
 # ============================================================
 # Supp S1 — robustness 4-panel
