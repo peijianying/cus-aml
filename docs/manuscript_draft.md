@@ -102,7 +102,7 @@ Third, **the bulk RNA-seq translation is mechanistic, not statistical**. Computa
 
 ### 4.2 CUS computation
 
-We re-implemented panCTC's `Count2CUS.R` algorithm in R 4.3.1 with three lightweight wrapper functions in `code/cus_utils.R`: `annotateGenes_local`, `CUS_MCMC`, and `Count2CUS_local`. Genes are sorted by chromosome and start position; sliding windows of 10 consecutive genes (default; ablated to {5, 20, 50} in Supp Fig S2) are constructed contiguously. For each cell × window, the within-window sum of FTT-transformed counts is modeled as Poisson with a Gamma rate prior derived from the cell's reference distribution. We draw 500 MCMC samples per cell × window, compute a one-sided posterior tail probability, and convert it to a −log₁₀ break score. CUS computation for 23,309 cells takes ~35 min on 36 CPU cores.
+We re-implemented panCTC's `Count2CUS.R` algorithm in R 4.3.1 with three lightweight wrapper functions in `code/cus_utils.R`: `annotateGenes_local`, `CUS_MCMC`, and `Count2CUS_local`. Genes are sorted by chromosome and start position; sliding windows of 10 consecutive genes (default; ablated to {5, 20, 50} in Supp Fig S2) are constructed contiguously. Raw counts are stabilized by the Freeman-Tukey transform FTT(x) = √x + √(x + 1) prior to within-window summation. For each cell × window, the within-window sum of FTT-transformed counts is modeled as Poisson with a Gamma rate prior derived from the cell's reference distribution. We draw 500 MCMC samples per cell × window (mc_draws = 500), compute a one-sided posterior tail probability, and convert it to a −log₁₀ break score; under the null the resulting break score is approximately exponential. Chromosome assignment uses panCTC's `AllGeneSet.rda` registry. CUS computation for 23,309 cells × 3,356 windows takes ~35 min on 36 CPU cores (R 4.3.1, parallelized via `parallel::mclapply`).
 
 ### 4.3 Patient-level cross-validation classification
 
@@ -114,15 +114,23 @@ For Fig 2A, the Naldini Diagnosis cells were partitioned into five driver-mutati
 
 ### 4.5 LOPO D0 relapse evaluation
 
-For Fig 3, a strict leave-one-patient-out protocol re-ran feature selection on 26 patients per fold (no test-set leakage). Per-cell scores were computed as the signed sum of held-out window break scores weighted by sign(Cohen's d). Patient-level scores were the mean per-cell score; AUC was computed against `Treatment_Outcome ∈ {Relapsed, Censored}` and significance by Wilcoxon rank-sum.
+For Fig 3, a strict leave-one-patient-out protocol re-ran feature selection on 26 patients per fold with no test-set leakage. Within each fold, we ranked windows by Welch t-test (Relapsed vs Censored on D0 malignant cells) with BH adjustment and selected the top-K signed signature (K ∈ {10, 30, 100, 300}). Per-cell out-of-fold score for cell i in held-out patient p was
+
+  s_i = Σ_{k ∈ Top-K_{(−p)}}  sign(d_k^{(−p)}) · CUS_{i,k} ,
+
+where d_k^{(−p)} is the Cohen's d of window k computed on the 26 remaining patients. The patient-level score was the mean s_i over D0 malignant cells of patient p. AUC was computed against `Treatment_Outcome ∈ {Relapsed, Censored}` and significance by Wilcoxon rank-sum on patient scores.
 
 ### 4.6 Survival modeling
 
-For Fig 4, the Naldini D0 LOPO patient scores (K = 300) were median-split. Survival analyses used `survival::survfit`, `survival::coxph` and `survival::survdiff` (R 4.3.1). Per-SD HR was computed by z-scaling the score before Cox fitting. For Fig 5C-D, BeatAML patient × chromosome z-scores were computed as the mean log₂(RPKM + 1) z-score over Naldini 5-fold consensus break gene sets (≥ 4/5 folds at FDR 0.05) on the corresponding chromosome. Multivariate Cox adjusted for `age` and `ELN2017` (Adverse / Intermediate / Favorable, with Favorable as reference). KM stratification used the population median chr7_z.
+For Fig 4, the Naldini D0 LOPO patient scores (K = 300) were median-split into "High CUS" / "Low CUS" groups. Survival analyses used `survival::survfit`, `survival::coxph` and `survival::survdiff` (R 4.3.1, `survival` 3.5-7). Per-SD HR was computed by z-scaling the score before Cox fitting. Multivariate Cox covariates were `score_z + Subgroup + age_year`, with `Subgroup` factor reference set to `CBFB`. For Fig 5C-D, BeatAML chromosome-anchored z-scores were computed as
+
+  chr_k_z(sample i) = mean_{g ∈ G_k} z_g( log₂(RPKM_{i,g} + 1) ) ,
+
+where G_k is the union of genes in Naldini 5-fold consensus break windows (≥ 4/5 patient-CV folds at FDR 0.05) that lie on chromosome k, and z_g(·) is the per-gene z-score across the 805 BeatAML samples. Multivariate Cox adjusted for `age` (continuous) and `ELN2017` encoded as two indicators (`ELN: Adverse`, `ELN: Intermediate`) with `Favorable` as reference. KM stratification used the population median chr7_z; log-rank p was from `survdiff`.
 
 ### 4.7 Robustness ablations and benchmark methods
 
-Doublet calls used `scDblFinder` (default and `score < 0.20` filters); depth-decile AUC was computed by binning cells into 10 nCount_RNA strata and re-running patient-CV within each stratum on a fixed model. Harmony correction used PCA-50 features as input. Geneformer V1-10M zero-shot embeddings were extracted as the mean of the last hidden layer over each cell's tokenized gene list. PCA-50 used scaled top-2000-HVG input. Benchmarks (Supp Fig S3) used identical fold splits and XGBoost hyperparameters across all four feature spaces, and DeLong tests were computed with `pROC::roc.test` on the concatenated out-of-fold prediction vectors.
+Doublet calls used `scDblFinder` (Germain et al., default and `score < 0.20` filters); depth-decile AUC was computed by binning cells into 10 nCount_RNA strata and re-running patient-CV within each stratum on a fixed model. Harmony correction (Korsunsky et al.) used PCA-50 features as input. Geneformer V1-10M zero-shot embeddings (256-dim, model card: `ctheodoris/Geneformer`, 2023 release) were extracted as the mean of the last hidden layer over each cell's tokenized gene list, with no fine-tuning. PCA-50 used scaled top-2,000-HVG input (Seurat `FindVariableFeatures` + `RunPCA`). Benchmarks (Supp Fig S3) used identical fold splits and identical XGBoost hyperparameters across all four feature spaces, and DeLong tests were computed with `pROC::roc.test` on the concatenated out-of-fold prediction vectors.
 
 ### 4.8 Code, data and reproducibility
 
@@ -156,18 +164,22 @@ All R and Python code is available at https://github.com/_TBD_/cus-aml. CUS matr
 
 ---
 
-## 6 References (placeholders — _TBD complete in BibTeX_)
+## 6 References (placeholders — _TBD complete in BibTeX; volume:pages to be verified at submission_)
 
-1. Han _et al._, "panCTC: pan-cancer detection of circulating tumor cells via chromatin unwinding state," _Bioinformatics_, 2024. [SiatBioInf/panCTC]
-2. Naldini _et al._, "Single-cell atlas of pediatric acute myeloid leukemia," _Cell Reports_, 2023. [GSE235063]
-3. Lasry _et al._, "An inflammatory state remodels the immune microenvironment in acute myeloid leukemia," _Nature Cancer_, 2023. [GSE185381]
-4. Tyner _et al._ / Bottomly _et al._, "Functional genomic landscape of acute myeloid leukemia," BeatAML 2.0, _Cancer Cell_, 2022.
-5. Theodoris _et al._, "Transfer learning enables predictions in network biology," Geneformer, _Nature_, 2023.
-6. Döhner _et al._, "Diagnosis and management of AML in adults: 2017 ELN recommendations," _Blood_, 2017.
-7. Korsunsky _et al._, "Fast, sensitive and accurate integration of single-cell data with Harmony," _Nature Methods_, 2019.
-8. McGinnis _et al._, "DoubletFinder / scDblFinder," _Cell Systems_, 2019.
-9. Aran _et al._, "BayesPrism: a Bayesian method for reference-based deconvolution," _Nature Cancer_, 2022.
-10. Sun _et al._, "DeLong's test for comparing AUCs of correlated ROC curves," _Biometrics_, 1988.
+1. Han _et al._, "panCTC: pan-cancer detection of circulating tumor cells via chromatin unwinding state," _Bioinformatics_ (2024). Code: https://github.com/SiatBioInf/panCTC. _TBD vol:pages_.
+2. Naldini _et al._, "Single-cell atlas of pediatric acute myeloid leukemia," _Cell Reports_ (2023). Data: GSE235063. _TBD vol:pages_.
+3. Lasry _et al._, "An inflammatory state remodels the immune microenvironment in acute myeloid leukemia," _Nature Cancer_ (2023). Data: GSE185381. _TBD vol:pages_.
+4. Bottomly _et al._, "Integrative analysis of drug response and clinical outcome in acute myeloid leukemia" (BeatAML 2.0), _Cancer Cell_ (2022). Data: cBioPortal `aml_ohsu_2022`. _TBD vol:pages_.
+5. Theodoris _et al._, "Transfer learning enables predictions in network biology" (Geneformer), _Nature_ (2023). Model card: `ctheodoris/Geneformer`, V1-10M release. _TBD vol:pages_.
+6. Döhner _et al._, "Diagnosis and management of AML in adults: 2017 ELN recommendations," _Blood_ (2017). _TBD vol:pages_.
+7. Korsunsky _et al._, "Fast, sensitive and accurate integration of single-cell data with Harmony," _Nature Methods_ (2019). _TBD vol:pages_.
+8. Germain _et al._, "scDblFinder: doublet identification for single-cell sequencing," _F1000Research_ (2022). _TBD vol:pages_.
+9. Chu _et al._, "BayesPrism: a Bayesian method for cell-type and gene-expression inference from bulk tissue with single-cell reference," _Nature Cancer_ (2022). _TBD vol:pages_.
+10. DeLong, DeLong & Clarke-Pearson, "Comparing the areas under two or more correlated receiver operating characteristic curves," _Biometrics_ (1988) **44**:837-845.
+11. Chen & Guestrin, "XGBoost: a scalable tree boosting system," _Proc. KDD_ (2016) 785-794.
+12. Wolf _et al._, "SCANPY: large-scale single-cell gene expression data analysis," _Genome Biology_ (2018) **19**:15.
+13. Stuart _et al._, "Comprehensive integration of single-cell data" (Seurat v3), _Cell_ (2019) **177**:1888-1902.
+14. Robin _et al._, "pROC: an open-source package for R and S+ to analyze and compare ROC curves," _BMC Bioinformatics_ (2011) **12**:77.
 
 ---
 
